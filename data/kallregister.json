@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "description": "Register över primärkällor för fordonsvägledning. Varje sakuppgift ska kopplas till den källa och version som faktiskt stöder den.",
+  "sources": [
+    {
+      "id": "transportstyrelsen-regler",
+      "organisation": "Transportstyrelsen",
+      "source_name": "Regler och föreskrifter",
+      "source_url": "https://www.transportstyrelsen.se/sv/regler/",
+      "source_type": "Svenska myndighetsföreskrifter och allmänna råd",
+      "use_for": ["Fordonskrav", "Kontroll- och besiktningsregler", "Nationella regler"],
+      "verification_note": "Portalen är en ingång. Ange alltid exakt föreskrift, paragraf, aktuell lydelse och tillämpningsområde för varje påstående."
+    },
+    {
+      "id": "transportstyrelsen",
+      "organisation": "Transportstyrelsen",
+      "source_name": "Transportstyrelsens webbplats",
+      "source_url": "https://www.transportstyrelsen.se/",
+      "source_type": "Svensk myndighetsinformation",
+      "use_for": ["Fordonsuppgifter", "Fordonsklasser", "Registrering och myndighetsvägledning"],
+      "verification_note": "Spara den specifika sidans eller dokumentets titel, URL och datum. En allmän webbplatslänk styrker inte ensam ett enskilt krav."
+    },
+    {
+      "id": "riksdagen-lagtext",
+      "organisation": "Sveriges riksdag",
+      "source_name": "Dokument och lagar",
+      "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/",
+      "source_type": "Svenska lagar och förordningar",
+      "use_for": ["Lagtext", "Förordningar", "Rättslig grund"],
+      "verification_note": "Hänvisa till exakt författning och bestämmelse. Skilj gällande lag från propositioner och förarbeten."
+    },
+    {
+      "id": "eur-lex",
+      "organisation": "Europeiska unionen",
+      "source_name": "EUR-Lex – EU-rätt",
+      "source_url": "https://eur-lex.europa.eu/",
+      "source_type": "Officiell EU-rättsdatabas",
+      "use_for": ["EU-förordningar och direktiv", "Typgodkännande", "Krav på fordons konstruktion och utrustning"],
+      "verification_note": "Kontrollera ändringar, rättelser, konsoliderad lydelse och relevanta bilagor. Ange exakt rättsakt och artikel eller bilaga."
+    },
+    {
+      "id": "fordonstillverkare",
+      "organisation": "Respektive fordonstillverkare",
+      "source_name": "Instruktionsbok, verkstadsinformation och tekniska instruktioner",
+      "source_url": null,
+      "source_type": "Tillverkarens primärdokumentation",
+      "use_for": ["OBD-uttagets placering", "Bromsprov av fyrhjulsdrivna fordon", "Fordonsspecifika begränsningar"],
+      "verification_note": "Källan måste stämma med exakt modell, årsmodell, marknad och drivlinevariant. Spara dokumenttitel, version och sida/avsnitt."
+    },
+    {
+      "id": "kopplingstillverkare",
+      "organisation": "Respektive tillverkare av kopplingsanordningen",
+      "source_name": "Monterings-, användnings- och underhållsanvisningar",
+      "source_url": null,
+      "source_type": "Utrustningstillverkarens primärdokumentation",
+      "use_for": ["Demonterbara och infällbara dragkrokar", "Låsning och indikering", "Identifiering och tekniska värden"],
+      "verification_note": "Matcha exakt produkt och fordonsinstallation. Dra inga slutsatser från en liknande produkt."
+    }
+  ],
+  "evidence_rules": [
+    "Använd i första hand primärkällor: lagtext, myndigheter, fordons- och utrustningstillverkare.",
+    "Spara exakt URL, dokumenttitel, relevant paragraf/sida/avsnitt, version och kontrolldatum.",
+    "Skilj mellan bindande regler, myndighetsvägledning, tillverkarinstruktioner och allmän teknisk information.",
+    "En allmän portalsida eller sökträff verifierar inte i sig ett specifikt tekniskt påstående.",
+    "Om källan inte gäller exakt fordons- eller produktvariant ska uppgiften markeras som ej verifierad eller kräva tillverkarinformation.",
+    "Hitta aldrig på källor, lagrum, tekniska gränsvärden eller godkännandestatus."
+  ],
+  "record_template": {
+    "claim": "Det exakta påstående som ska styrkas",
+    "source_id": "Hänvisning till källa i registret eller ny källpost",
+    "source_title": "Exakt dokumenttitel",
+    "source_url": "Direktlänk till dokumentet eller den specifika officiella sidan",
+    "provision_or_page": "Artikel, paragraf, bilaga, sida eller avsnitt",
+    "version_or_revision": "Tillämplig utgåva, revision eller datum",
+    "applicable_vehicle_or_device": "Exakt fordons- eller produktomfattning",
+    "checked_on": "YYYY-MM-DD",
+    "verification_status": "verified | manufacturer_info_required | unverified",
+    "notes": "Begränsningar, tolkning och omfattning"
+  }
+}
