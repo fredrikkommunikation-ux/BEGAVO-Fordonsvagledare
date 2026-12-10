@@ -177,7 +177,7 @@
       const model = document.getElementById("model").value.trim().toLowerCase();
       const year = document.getElementById("year").value.trim();
       const topic = document.getElementById("topic").value;
-      if (year && !/^\\d{4}$/.test(year)) {
+      if (year && !/^\d{4}$/.test(year)) {
         resultBox.textContent = "Ange årsmodell med fyra siffror, till exempel 2021.";
         return;
       }
