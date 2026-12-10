@@ -1,0 +1,83 @@
+{
+  "test_only": true,
+  "warning": "FIKTIVA TESTDATA. Inte verkliga fordon eller tekniska uppgifter. Får aldrig kopieras till produktionsregistren.",
+  "records": [
+    {
+      "topic": "obd",
+      "manufacturer": "TESTFABRIKAT",
+      "model": "PROVMODELL A",
+      "model_year_from": 2020,
+      "model_year_to": 2022,
+      "verification_status": "unverified",
+      "location_description": null
+    },
+    {
+      "topic": "awd",
+      "manufacturer": "TESTFABRIKAT",
+      "model": "PROVMODELL B",
+      "model_year_from": 2021,
+      "model_year_to": 2024,
+      "verification_status": "unverified",
+      "brake_test_method": null
+    },
+    {
+      "topic": "coupling",
+      "manufacturer": "EXEMPELMÄRKE",
+      "vehicle_model": "TESTKOMBI C",
+      "model_year_from": 2018,
+      "model_year_to": null,
+      "verification_status": "unverified",
+      "operating_instructions": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "match by make model and year",
+      "manufacturer": "TESTFABRIKAT",
+      "model": "PROVMODELL A",
+      "year": "2021",
+      "topic": "obd",
+      "expected": 1
+    },
+    {
+      "name": "year outside model range gives no match",
+      "manufacturer": "TESTFABRIKAT",
+      "model": "PROVMODELL A",
+      "year": "2023",
+      "topic": "obd",
+      "expected": 0
+    },
+    {
+      "name": "model matching is case insensitive and partial",
+      "manufacturer": "testfabrikat",
+      "model": "provmodell",
+      "year": "",
+      "topic": "awd",
+      "expected": 1
+    },
+    {
+      "name": "coupling vehicle_model field is searchable",
+      "manufacturer": "EXEMPELMÄRKE",
+      "model": "TESTKOMBI C",
+      "year": "2026",
+      "topic": "coupling",
+      "expected": 1
+    },
+    {
+      "name": "topic all searches every topic",
+      "manufacturer": "",
+      "model": "",
+      "year": "",
+      "topic": "all",
+      "expected": 3
+    },
+    {
+      "name": "wrong manufacturer does not match",
+      "manufacturer": "ANNAT MÄRKE",
+      "model": "",
+      "year": "",
+      "topic": "all",
+      "expected": 0
+    }
+  ]
+}
