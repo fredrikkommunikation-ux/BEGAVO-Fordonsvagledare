@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "description": "Källverifierat register för bromsprov av fordon med fyrhjulsdrift eller andra drivlinekonfigurationer som kan påverka provmetoden.",
+  "records": [],
+  "record_fields": {
+    "manufacturer": "Fordonstillverkare",
+    "model": "Modell",
+    "model_year_from": "Första årsmodell som uppgiften gäller",
+    "model_year_to": "Sista årsmodell som uppgiften gäller, eller null",
+    "engine_or_powertrain": "Motor och drivlinevariant",
+    "drive_configuration": "Exakt typ av fyrhjulsdrift/4WD-system",
+    "transmission": "Växellåda och relevant transmissionsvariant",
+    "brake_test_method": "Tillverkarens föreskrivna metod för bromsprov",
+    "roller_brake_tester_allowed": "true | false | conditional | unknown",
+    "conditions_and_limits": [
+      "Verifierade villkor, begränsningar eller särskilda inställningar"
+    ],
+    "alternative_method": "Alternativ metod om vanlig rullbromsprovare inte är tillåten",
+    "warnings": [
+      "Särskilda risker eller instruktioner som uttryckligen stöds av källan"
+    ],
+    "source_type": "Tillverkarinstruktion, verkstadsinformation eller annan relevant primärkälla",
+    "source_title": "Källans titel",
+    "source_url": "Direktlänk till källan",
+    "source_page": "Sida/avsnitt, om tillämpligt",
+    "verified_on": "YYYY-MM-DD",
+    "verification_status": "verified | manufacturer_info_required | unverified",
+    "notes": "Skillnader mellan årsmodeller, utrustningsnivåer och drivlinevarianter"
+  },
+  "rules": [
+    "Dra aldrig slutsatser enbart från modellnamn eller att fordonet har fyrhjulsdrift.",
+    "Identifiera exakt årsmodell, drivlina, växellåda och relevant systemvariant.",
+    "Använd i första hand tillverkarens instruktioner för det aktuella fordonet.",
+    "Ange uttryckligen om rullbromsprovare är tillåten, förbjuden, villkorad eller om uppgiften är okänd.",
+    "Hitta aldrig på hastighets-, tids- eller belastningsgränser.",
+    "Om tillförlitligt underlag saknas ska posten markeras manufacturer_info_required eller unverified.",
+    "Registret är ett informationsstöd och ersätter inte gällande föreskrifter, tillverkarens fullständiga instruktioner eller besiktningsteknikerns bedömning."
+  ]
+}
