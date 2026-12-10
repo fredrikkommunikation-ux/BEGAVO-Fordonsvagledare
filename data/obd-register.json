@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "description": "Källverifierat register över OBD-uttag. Lägg bara in fordonsuppgifter när placering och åtkomst har kontrollerats mot en tillförlitlig källa.",
+  "records": [],
+  "record_fields": {
+    "manufacturer": "Fordonstillverkare",
+    "model": "Modell",
+    "model_year_from": "Första årsmodell som uppgiften gäller",
+    "model_year_to": "Sista årsmodell som uppgiften gäller, eller null",
+    "variant": "Motor, kaross, drivlina eller annan viktig variant",
+    "market": "Marknad/land, om relevant",
+    "location_description": "Exakt placering av OBD-uttaget",
+    "access_steps": [
+      "Stegvis beskrivning av hur uttaget nås"
+    ],
+    "tools_required": [],
+    "source_type": "Tillverkardokumentation, instruktionsbok eller annan primärkälla",
+    "source_title": "Källans titel",
+    "source_url": "Direktlänk till källan",
+    "source_page": "Sida/avsnitt, om tillämpligt",
+    "verified_on": "YYYY-MM-DD",
+    "verification_status": "verified | manufacturer_info_required | unverified",
+    "notes": "Skillnader mellan årsmodeller/varianter och övriga begränsningar"
+  },
+  "rules": [
+    "Gissa aldrig placeringen utifrån en annan årsmodell eller närliggande modell.",
+    "Ange årsmodellintervall och variant tydligt.",
+    "Använd i första hand tillverkarens instruktionsbok eller verkstadsinformation.",
+    "En post får status verified först när källan stöder just den angivna varianten.",
+    "Om källa eller variant är osäker ska posten inte presenteras som verifierad."
+  ]
+}
