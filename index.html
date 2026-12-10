@@ -30,6 +30,20 @@
     .principle h2{font-size:18px;margin:0 0 7px}.principle p{margin:0;color:var(--muted);font-size:14px}
     .steps{padding-left:19px;color:var(--muted);font-size:14px}.steps li{padding:3px 0}
     footer{border-top:1px solid var(--line);padding:22px 0 34px;color:#89939e;font-size:12px;text-align:center}
+
+    .search-panel{margin:38px 0;padding:24px;background:linear-gradient(145deg,#171d25,#101419);border:1px solid #806b42;border-radius:18px}
+    .search-panel h2{margin:0 0 8px;font-size:25px}.search-panel>p{margin:0 0 20px;color:var(--muted);font-size:14px}
+    .search-fields{display:grid;grid-template-columns:1.2fr 1.2fr .8fr 1fr auto;gap:10px;align-items:end}
+    .field label{display:block;color:var(--silver);font-size:12px;font-weight:700;margin-bottom:6px}
+    .field input,.field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #46515d;border-radius:9px;background:#090d12;color:var(--text);font:inherit}
+    .search-button{min-height:46px;padding:0 19px;border:0;border-radius:9px;background:var(--gold);color:#17130c;font-weight:800;font-size:14px;cursor:pointer}
+    .search-button:hover{filter:brightness(1.08)}.search-result{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:14px}
+    .result-card{padding:16px 0;border-bottom:1px solid var(--line)}.result-card:last-child{border-bottom:0}
+    .result-card h3{margin:0 0 6px;color:var(--text);font-size:17px}.result-card p{margin:4px 0}
+    .result-status{display:inline-block;margin:7px 0;padding:3px 8px;border:1px solid #59636e;border-radius:99px;color:var(--silver);font-size:11px}
+    @media(max-width:850px){.search-fields{grid-template-columns:1fr 1fr}.search-button{width:100%}}
+    @media(max-width:520px){.search-fields{grid-template-columns:1fr}.search-panel{padding:18px}}
+
     @media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:0}.principles{grid-template-columns:1fr}header{padding:34px 0 25px}main{padding-top:30px}}
   </style>
 </head>
@@ -45,6 +59,23 @@
       <h1>Teknisk vägledning.<br>Med källorna i centrum.</h1>
       <p>En fristående kunskapstjänst för fordonsfrågor där fordonets exakta utförande, tillverkarens instruktioner och gällande regler måste få styra svaret.</p>
       <div class="notice"><strong>Viktigt att känna till:</strong> Fordonsvägledaren är ett stöd för informationssökning och teknisk förståelse. Den lämnar inga garantier och fattar inga myndighets- eller besiktningsbeslut. Kontrollera alltid originalkällor och fordonets faktiska utförande.</div>
+    </section>
+
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <p class="section-label">Sök i kunskapsregistret</p>
+      <h2 id="search-title">Hitta fordonsinformation</h2>
+      <p>Ange fordonets uppgifter och välj vad du vill undersöka. Sökningen visar endast poster som finns i registren – den hittar inte på svar när underlag saknas.</p>
+      <form id="vehicle-search">
+        <div class="search-fields">
+          <div class="field"><label for="manufacturer">Märke</label><input id="manufacturer" name="manufacturer" autocomplete="off" placeholder="Ex. Volvo"></div>
+          <div class="field"><label for="model">Modell</label><input id="model" name="model" autocomplete="off" placeholder="Ex. V60"></div>
+          <div class="field"><label for="year">Årsmodell</label><input id="year" name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Ex. 2021"></div>
+          <div class="field"><label for="topic">Kunskapsområde</label><select id="topic" name="topic"><option value="all">Alla områden</option><option value="obd">OBD-uttag</option><option value="awd">Fyrhjulsdrift / bromsprov</option><option value="coupling">Kopplingsanordningar</option></select></div>
+          <button class="search-button" type="submit">Sök</button>
+        </div>
+      </form>
+      <div id="search-result" class="search-result" role="status" aria-live="polite">Sökfunktionen är förberedd. Registren är ännu under uppbyggnad och innehåller inga verifierade fordonsfall.</div>
     </section>
 
     <section aria-labelledby="areas">
@@ -108,5 +139,76 @@
   <footer>
     <div class="wrap">BEGAVO Fordonsvägledare · Fristående projekt · Under uppbyggnad</div>
   </footer>
+
+  <script>
+    const registryFiles = {
+      obd: "data/obd-register.json",
+      awd: "data/awd-bromsprov-register.json",
+      coupling: "data/kopplingsanordningar-register.json"
+    };
+    const labels = {obd:"OBD-uttag",awd:"Fyrhjulsdrift och bromsprov",coupling:"Kopplingsanordningar"};
+    const resultBox = document.getElementById("search-result");
+    let registries = {};
+    async function loadRegistries() {
+      const entries = await Promise.all(Object.entries(registryFiles).map(async ([key, path]) => {
+        try {
+          const response = await fetch(path);
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          const data = await response.json();
+          return [key, Array.isArray(data.records) ? data.records : []];
+        } catch (error) {
+          return [key, null];
+        }
+      }));
+      registries = Object.fromEntries(entries);
+    }
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function yearMatches(record, year) {
+      if (!year) return true;
+      const from = Number(record.model_year_from || 0);
+      const to = Number(record.model_year_to || 9999);
+      return Number(year) >= from && Number(year) <= to;
+    }
+    document.getElementById("vehicle-search").addEventListener("submit", async event => {
+      event.preventDefault();
+      const manufacturer = document.getElementById("manufacturer").value.trim().toLowerCase();
+      const model = document.getElementById("model").value.trim().toLowerCase();
+      const year = document.getElementById("year").value.trim();
+      const topic = document.getElementById("topic").value;
+      if (year && !/^\\d{4}$/.test(year)) {
+        resultBox.textContent = "Ange årsmodell med fyra siffror, till exempel 2021.";
+        return;
+      }
+      resultBox.textContent = "Söker i kunskapsregistren …";
+      await loadRegistries();
+      const keys = topic === "all" ? Object.keys(registryFiles) : [topic];
+      const unavailable = keys.some(key => registries[key] === null);
+      const matches = [];
+      keys.forEach(key => (registries[key] || []).forEach(record => {
+        const recordMake = String(record.manufacturer || "").toLowerCase();
+        const recordModel = String(record.model || record.vehicle_model || "").toLowerCase();
+        if (manufacturer && !recordMake.includes(manufacturer)) return;
+        if (model && !recordModel.includes(model)) return;
+        if (!yearMatches(record, year)) return;
+        matches.push({key, record});
+      }));
+      if (matches.length) {
+        resultBox.innerHTML = matches.map(({key,record}) => {
+          const title = [record.manufacturer, record.model || record.vehicle_model, record.model_year_from ? record.model_year_from + (record.model_year_to ? "–" + record.model_year_to : "–") : ""].filter(Boolean).join(" ");
+          const status = record.verification_status || "unverified";
+          const source = record.source_url ? '<p>Källa: <a href="' + esc(record.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(record.source_title || "Öppna källan") + '</a></p>' : "";
+          const detail = record.location_description || record.brake_test_method || (Array.isArray(record.operating_instructions) ? record.operating_instructions.join(" ") : "");
+          return '<article class="result-card"><h3>' + esc(title || labels[key]) + '</h3><span class="result-status">' + esc(status) + '</span><p><strong>' + labels[key] + '</strong></p><p>' + esc(detail || record.notes || "Se källposten för detaljer.") + '</p>' + source + '</article>';
+        }).join("");
+      } else {
+        resultBox.textContent = unavailable
+          ? "Det gick inte att läsa ett eller flera register just nu. Försök igen senare."
+          : "Ingen verifierad post hittades med de valda uppgifterna. Det betyder inte att informationen saknas hos tillverkaren – bara att den ännu inte finns registrerad här. Vi visar inga gissningar.";
+      }
+    });
+  </script>
+
 </body>
 </html>
