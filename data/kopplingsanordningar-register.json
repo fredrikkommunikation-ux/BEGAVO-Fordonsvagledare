@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "description": "Källverifierat register för kontroll och identifiering av olika typer av kopplingsanordningar på fordon.",
+  "records": [],
+  "record_fields": {
+    "manufacturer": "Fordonstillverkare",
+    "vehicle_model": "Fordonets modell",
+    "model_year_from": "Första årsmodell som uppgiften gäller",
+    "model_year_to": "Sista årsmodell som uppgiften gäller, eller null",
+    "coupling_device_type": "fixed | detachable | electrically_retractable | swivelling | automatic | other",
+    "coupling_manufacturer": "Tillverkare av kopplingsanordningen",
+    "device_model_or_part_number": "Modellbeteckning eller artikelnummer",
+    "type_approval_marking": "Identifiering och typgodkännandemärkning, om tillämpligt",
+    "identification_location": "Var märkning/skylt finns och hur den kan avläsas",
+    "operating_instructions": [
+      "Verifierade steg för manövrering, montering eller demontering"
+    ],
+    "locking_and_indicators": "Beskrivning av låsning, spärrar och kontrollindikeringar",
+    "inspection_points": [
+      "Kontrollpunkter som stöds av tillverkarens instruktioner eller tillämpliga regler"
+    ],
+    "electrical_connection": "Uppgifter om elanslutning och funktion, om relevant",
+    "technical_values": {
+      "D_value": "Värde och enhet, endast om verifierat",
+      "S_value": "Värde och enhet, endast om verifierat",
+      "other_values": "Övriga relevanta värden med enheter och källa"
+    },
+    "source_type": "Tillverkardokumentation, monteringsanvisning, typgodkännande eller relevant föreskrift",
+    "source_title": "Källans titel",
+    "source_url": "Direktlänk till källan",
+    "source_page": "Sida/avsnitt, om tillämpligt",
+    "verified_on": "YYYY-MM-DD",
+    "verification_status": "verified | manufacturer_info_required | unverified",
+    "notes": "Fordonsspecifika skillnader, begränsningar och osäkerheter"
+  },
+  "rules": [
+    "Identifiera både fordonet och den monterade kopplingsanordningen; anta inte att alla dragkrokar på samma modell är likadana.",
+    "Skilj mellan fast, demonterbar, elektriskt infällbar, svängbar och automatisk kopplingsanordning.",
+    "Blanda inte ihop kontroll vid besiktning med krav på montering, typgodkännande eller användning.",
+    "Ange endast kontrollpunkter och gränsvärden när de stöds av relevant källa.",
+    "Hitta aldrig på D-värde, S-värde, åtdragningsmoment eller andra tekniska data.",
+    "Beskriv låsindikeringar och manövrering endast när rätt produktdokumentation har verifierats.",
+    "Om anordningens identitet eller dokumentation saknas ska detta framgå tydligt och uppgiften får inte presenteras som verifierad."
+  ]
+}
